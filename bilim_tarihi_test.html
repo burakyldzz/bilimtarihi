@@ -1,0 +1,1504 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="theme-color" content="#0f172a" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)" />
+  <title>Bilim Tarihi Deneme Testi (2026)</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: rgba(37, 99, 235, 0.1);
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --success-border: #86efac;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --danger-border: #fca5a5;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --warning-border: #fcd34d;
+      --radius: 16px;
+      --radius-sm: 11px;
+      --shadow: 0 4px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #131c31;
+      --surface-2: #1a2640;
+      --border: #263450;
+      --text: #f1f5f9;
+      --text-muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --success: #22c55e;
+      --success-bg: rgba(34, 197, 94, 0.15);
+      --success-border: rgba(34, 197, 94, 0.45);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.16);
+      --danger-border: rgba(239, 68, 68, 0.45);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.15);
+      --warning-border: rgba(245, 158, 11, 0.4);
+      --shadow: 0 8px 28px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      min-height: 100%;
+      touch-action: manipulation;
+    }
+
+    body {
+      padding-bottom: calc(28px + env(safe-area-inset-bottom));
+    }
+
+    .app {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 14px 14px 32px;
+    }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .icon-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      height: 38px;
+      min-width: 38px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.96);
+    }
+
+    .icon-btn.danger-pill {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Home Screen */
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 10px;
+      text-align: center;
+    }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .stat-val.green { color: var(--success); }
+    .stat-val.red { color: var(--danger); }
+    .stat-val.blue { color: var(--primary); }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .mode-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 520px) {
+      .mode-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      padding: 15px 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.1s;
+    }
+
+    .mode-btn:active {
+      transform: scale(0.985);
+    }
+
+    .mode-btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .mode-btn.primary .mode-desc {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .mode-btn.wrong-mode {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .mode-btn.wrong-mode .mode-desc {
+      color: var(--danger);
+      opacity: 0.85;
+    }
+
+    .mode-btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .mode-title {
+      font-weight: 700;
+      font-size: 15px;
+    }
+
+    .mode-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      background: rgba(15, 23, 42, 0.08);
+      flex-shrink: 0;
+    }
+
+    .mode-btn.primary .badge {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    .mode-btn.wrong-mode .badge {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    /* Toggles */
+    .options-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      padding: 12px 14px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      margin-bottom: 16px;
+    }
+
+    .toggle-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .toggle-label input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    /* Topics */
+    .section-heading {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      margin: 0 0 10px;
+    }
+
+    .topic-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .topic-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      cursor: pointer;
+      text-align: left;
+      color: var(--text);
+      width: 100%;
+    }
+
+    .topic-item:active {
+      transform: scale(0.99);
+    }
+
+    .topic-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .topic-name {
+      font-weight: 600;
+      font-size: 14.5px;
+    }
+
+    .topic-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    .mini-bar {
+      height: 5px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+
+    .mini-bar-fill {
+      height: 100%;
+      background: var(--success);
+      border-radius: 999px;
+      transition: width 0.25s;
+    }
+
+    /* Quiz View */
+    .quiz-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .pill.wrong-pill {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .progress-track {
+      height: 7px;
+      background: var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-num {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .question-text {
+      font-size: 17.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      margin: 0 0 18px;
+      white-space: pre-line;
+    }
+
+    .choices {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      width: 100%;
+      min-height: 52px;
+      padding: 13px 14px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 15.5px;
+      line-height: 1.4;
+      text-align: left;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s, transform 0.08s;
+    }
+
+    .choice-btn:active:not(:disabled) {
+      transform: scale(0.99);
+    }
+
+    .choice-btn:disabled {
+      cursor: default;
+    }
+
+    .choice-letter {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13.5px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .choice-btn.correct {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--text);
+    }
+
+    .choice-btn.correct .choice-letter {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .choice-btn.wrong {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--text);
+    }
+
+    .choice-btn.wrong .choice-letter {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    /* Open Question (Q17) */
+    .open-box {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .open-input-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .open-input {
+      flex: 1;
+      height: 48px;
+      padding: 0 14px;
+      font-size: 16px;
+      border-radius: var(--radius-sm);
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    .solution-pre {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 14px;
+      white-space: pre-wrap;
+      overflow-x: auto;
+      margin: 8px 0 0;
+    }
+
+    /* Feedback Banner */
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 14.5px;
+      border: 1px solid transparent;
+    }
+
+    .feedback.ok {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+    }
+
+    .feedback.bad {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      margin-bottom: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .note-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      font-size: 13.5px;
+      color: var(--text);
+    }
+
+    .note-box strong {
+      color: var(--warning);
+    }
+
+    /* Quiz Footer Controls */
+    .quiz-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .btn {
+      height: 46px;
+      padding: 0 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.1s, background 0.15s;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn.primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn.danger {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    .btn.sm {
+      height: 36px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+
+    /* Modal / Drawer */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+
+    @media (min-width: 640px) {
+      .modal-backdrop {
+        align-items: center;
+      }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 82vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .qgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(44px, 1fr));
+      gap: 7px;
+    }
+
+    .qcell {
+      height: 40px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-weight: 700;
+      font-size: 13.5px;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .qcell.current {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    .qcell.ans-ok {
+      background: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success);
+    }
+
+    .qcell.ans-bad {
+      background: var(--danger-bg);
+      border-color: var(--danger-border);
+      color: var(--danger);
+    }
+
+    .qcell.in-pool::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      right: 3px;
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--danger);
+    }
+
+    .utility-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .storage-warn {
+      background: var(--warning-bg);
+      border: 1px solid var(--warning-border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+
+    .summary-score {
+      text-align: center;
+      padding: 14px 0 8px;
+    }
+
+    .summary-pct {
+      font-size: 46px;
+      font-weight: 800;
+      line-height: 1.1;
+      color: var(--primary);
+    }
+
+    .summary-sub {
+      color: var(--text-muted);
+      margin-top: 6px;
+      font-size: 14.5px;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand" id="btnHome" role="button" tabindex="0" title="Ana Sayfa">
+        <div class="brand-icon">BT</div>
+        <div>
+          <div class="brand-title">Bilim Tarihi Testi</div>
+          <div class="brand-sub" id="topSub">2026 Deneme Soruları</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn danger-pill" id="btnTopWrong" title="Yanlış Soru Havuzu">
+          Yanlış: <span id="topWrongCount">0</span>
+        </button>
+        <button class="icon-btn hidden" id="btnMap" title="Soru Haritası">☰</button>
+        <button class="icon-btn" id="btnTheme" title="Tema Değiştir">🌙</button>
+      </div>
+    </header>
+
+    <div id="storageWarn" class="storage-warn hidden">
+      Tarayıcı yerel depolamayı kısıtlıyor (ör. iOS önizleme modu). İlerlemenizin kaybolmaması için dosyayı <strong>Safari</strong> veya <strong>Chrome</strong> ile açmanız önerilir.
+    </div>
+
+    <!-- HOME VIEW -->
+    <main id="viewHome">
+      <section class="card">
+        <div class="hero-stats">
+          <div class="stat-box">
+            <div class="stat-val blue" id="statSolved">0/92</div>
+            <div class="stat-label">Çözülen</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val green" id="statAccuracy">%0</div>
+            <div class="stat-label">Başarı</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val red" id="statWrongPool">0</div>
+            <div class="stat-label">Yanlış Havuzu</div>
+          </div>
+        </div>
+
+        <div class="mode-grid">
+          <button class="mode-btn primary" id="startAll">
+            <div>
+              <div class="mode-title">Tüm Soruları Çöz</div>
+              <div class="mode-desc">92 soruluk tam deneme</div>
+            </div>
+            <span class="badge" id="badgeAll">92</span>
+          </button>
+
+          <button class="mode-btn wrong-mode" id="startWrong">
+            <div>
+              <div class="mode-title">Yanlış Soru Havuzu</div>
+              <div class="mode-desc">Sadece yanlış yaptıkların</div>
+            </div>
+            <span class="badge" id="badgeWrong">0</span>
+          </button>
+
+          <button class="mode-btn" id="startUnsolved">
+            <div>
+              <div class="mode-title">Çözülmemiş Sorular</div>
+              <div class="mode-desc">Henüz bakmadığın sorular</div>
+            </div>
+            <span class="badge" id="badgeUnsolved">92</span>
+          </button>
+
+          <button class="mode-btn" id="startQuick20">
+            <div>
+              <div class="mode-title">Hızlı 20 Soru</div>
+              <div class="mode-desc">Rastgele 20 soruluk mini test</div>
+            </div>
+            <span class="badge">20</span>
+          </button>
+        </div>
+
+        <div class="options-row">
+          <label class="toggle-label">
+            <input type="checkbox" id="optShuffleQ" />
+            Soruları karıştır
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="optShuffleO" />
+            Şıkları karıştır
+          </label>
+          <label class="toggle-label">
+            <input type="checkbox" id="optAutoRemove" checked />
+            Doğru bilince yanlış havuzundan çıkar
+          </label>
+        </div>
+
+        <h2 class="section-heading">Konuya Göre Çöz</h2>
+        <div class="topic-list" id="topicList"></div>
+
+        <div class="utility-row">
+          <button class="btn sm" id="btnResetProgress">İlerlemeyi Sıfırla</button>
+          <button class="btn sm" id="btnClearWrong">Yanlış Havuzunu Temizle</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- QUIZ VIEW -->
+    <main id="viewQuiz" class="hidden">
+      <section class="card">
+        <div class="quiz-meta">
+          <span class="pill" id="quizModeBadge">Tüm Sorular</span>
+          <span class="pill" id="quizTopicBadge">Konu</span>
+          <span class="pill wrong-pill hidden" id="quizInPoolBadge">Yanlış Havuzunda</span>
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div class="question-num">
+          <span id="qCounter">Soru 1 / 92</span>
+          <button class="btn sm" id="btnTogglePool">+ Yanlış Havuzuna Ekle</button>
+        </div>
+
+        <h1 class="question-text" id="qText"></h1>
+
+        <div id="choicesContainer" class="choices"></div>
+
+        <div id="openContainer" class="open-box hidden">
+          <div class="open-input-row">
+            <input type="text" inputmode="numeric" id="openInput" class="open-input" placeholder="Sonucu yazın (örn: 646)" />
+            <button class="btn primary" id="btnCheckOpen">Kontrol Et</button>
+          </div>
+          <button class="btn sm" id="btnRevealOpen">Çözümü Göster</button>
+          <pre id="openSolution" class="solution-pre hidden"></pre>
+        </div>
+
+        <div id="feedbackBox" class="feedback hidden">
+          <div class="feedback-title">
+            <span id="feedbackTitle"></span>
+            <span id="feedbackSub"></span>
+          </div>
+          <div id="feedbackDetail"></div>
+          <div id="noteBox" class="note-box hidden">
+            <strong>Açıklama Notu:</strong> <span id="noteText"></span>
+          </div>
+        </div>
+
+        <div class="quiz-controls">
+          <button class="btn" id="btnPrev">← Önceki</button>
+          <button class="btn" id="btnFinishEarly">Bitir</button>
+          <button class="btn primary" id="btnNext">Sonraki →</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- SUMMARY VIEW -->
+    <main id="viewSummary" class="hidden">
+      <section class="card">
+        <div class="summary-score">
+          <div class="summary-pct" id="sumPct">%0</div>
+          <div class="summary-sub" id="sumSub">Test tamamlandı</div>
+        </div>
+        <div class="hero-stats" style="margin-top: 14px;">
+          <div class="stat-box">
+            <div class="stat-val green" id="sumCorrect">0</div>
+            <div class="stat-label">Doğru</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val red" id="sumWrong">0</div>
+            <div class="stat-label">Yanlış</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-val blue" id="sumBlank">0</div>
+            <div class="stat-label">Boş</div>
+          </div>
+        </div>
+        <div class="mode-grid" style="margin-top: 16px;">
+          <button class="mode-btn wrong-mode" id="btnSumWrong">
+            <div>
+              <div class="mode-title">Yanlış Soruları Çöz</div>
+              <div class="mode-desc">Yanlış havuzundaki soruları tekrar et</div>
+            </div>
+            <span class="badge" id="sumWrongPoolBadge">0</span>
+          </button>
+          <button class="mode-btn primary" id="btnSumHome">
+            <div>
+              <div class="mode-title">Ana Sayfaya Dön</div>
+              <div class="mode-desc">İstatistikler ve konu seçimi</div>
+            </div>
+            <span class="badge">↩</span>
+          </button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- QUESTION MAP MODAL -->
+  <div id="mapModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal-header">
+        <div class="modal-title">Soru Haritası</div>
+        <button class="icon-btn" id="btnCloseMap">✕</button>
+      </div>
+      <div class="qgrid" id="mapGrid"></div>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [{"id": 1, "topic": "Bilimin Doğuşu", "type": "mcq", "question": "İnsan kültürü unsurları içerisinde bir konu üzerine derinlemesine düşünen insan ne olarak ortaya çıkmaktadır?", "note": "Soru genel tanımıyla filozofu düşündürür; tarih öncesi bağlamda büyücü (A) da kastedilmiş olabilir.", "options": ["Büyücü", "Bilim adamı", "Filozof", "Kahin", "Şaman"], "answer": 2}, {"id": 2, "topic": "Bilimin Doğuşu", "type": "mcq", "question": "İlk hekimler, bitkisel ve hayvansal ilâçları kullanırdı. Ancak hizmeti bununla sınırlı değildi. Ayrıca tedavinin bir parçası olarak büyü yapar ve kehanette bulunurdu. Neden?", "note": "", "options": ["Saygınlık kazanmak için", "Hastasını ikna etmek için", "Tedavinin etkisini artırmak için", "Hastasını ziyaret eden kötü ruhları kaçırmak için", "Tedavinin bir parçası olarak hastasına terapi uygulamak için"], "answer": 3}, {"id": 3, "topic": "Bilimin Doğuşu", "type": "mcq", "question": "İlk hekimler, hastalığı başka bir canlı varlığa geçirmeyi de deneyebilirdi. Bu denemeye ne ad verilir?", "note": "", "options": ["Günah keçisi", "Ruh çağırma", "Kötü ruhları kovma", "Koyun kurban etme", "Koyun karaciğer ve bağırsaklarına bakarak tedavi uygulama"], "answer": 0}, {"id": 4, "topic": "Bilimin Doğuşu", "type": "mcq", "question": "Çiftlik hayvanları ne zaman ehlileştirilmiştir?", "note": "", "options": ["MÖ 14000 lerde", "MÖ 7000 lerde", "MÖ. 5000 lerde", "MÖ 3000 lerde", "MÖ 500 lerde"], "answer": 1}, {"id": 5, "topic": "Bilimin Doğuşu", "type": "mcq", "question": "“Büyücü, insan ile onu çevreleyen dünya arasında bir ilişki bulunduğunu kavramıştı; doğru yöntem uygulandığında, insan doğa güçlerine hâkim olabilir ve onları kendi menfaati doğrultusunda kullanabilir.”\nGünümüzde kimler benzer metotları kullanmaktadır?", "note": "", "options": ["Sihirbazlar", "Çevreciler", "Bilim adamları", "Falcılar", "Astrologlar"], "answer": 2}, {"id": 6, "topic": "Bilimin Doğuşu", "type": "mcq", "question": "Büyü dışı bir yaklaşıma yönelen ve ilk olarak Batı bilim kültürünün çekirdeğini teşkil edecek düşünce tarzını ortaya koyanlar kimlerdir?", "note": "", "options": ["Eski Mısırlı Rahipler", "Yunan filozofları", "Roger Bacon", "Mezopotamyalı büyücüler", "Kaldaniler"], "answer": 1}, {"id": 8, "topic": "Bilimin Doğuşu", "type": "mcq", "question": "Gök cisimlerinin ufka olan uzaklıklarının ölçümü, herhangi bir uzunluğun ölçülmesinden farklıdır, bunun için insanların hangi unsura ihtiyacı vardır?", "note": "", "options": ["Uzaklık ölçümlerine", "Yükseklik ölçümlerine", "Küresel trigonometriye", "Düzlem trigonometriye", "Açı ölçümlerine"], "answer": 4}, {"id": 9, "topic": "Bilimin Doğuşu", "type": "mcq", "question": "İlk insanlar takvim yapmak için ilk olarak hangi gök cismini referans almışlardır.", "note": "", "options": ["Kometleri", "Kuyruklu yıldızları", "Ayı", "Güneşi", "Çoban yıldızını"], "answer": 2}, {"id": 10, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Çevre uygarlıklardan tamamen kopmuş olarak yaşayan Eski Mısırların kullandıkları yazı ne idi?", "note": "", "options": ["Hiyeroglif yazı", "Çivi yazısı", "Resim yazı", "Alfabe yazısı", "Eski kopça"], "answer": 0}, {"id": 11, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Eski Mısırlarda spekülasyondan uzak, faydacı bir temele dayalı astronomi, ne için kullanılırdı?", "note": "", "options": ["Piramitlerin yönlerini bulmak için", "Tarım yapmak için", "Nil nehrinin taşması için", "Dua etmek için", "Zamanı ölçmek için"], "answer": 4}, {"id": 12, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Eski Mısırlılar takvim yaparken hangi gökyüzü olayından faydalanmışlardır?", "note": "", "options": ["Sirius yıldızının tan doğuşu", "Venüs gezegenin periyodu", "Ay fazlarından", "Güneşin devrinden", "Burçlardan"], "answer": 0}, {"id": 13, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Piramitlerin yapımı Eski Mısır’da matematiğin hangi dalının gelişmiş olduğunu gösterir?", "note": "", "options": ["Trigonometri", "Aritmetik", "Cebir", "Alan hesapları", "Hacim hesapları"], "answer": 4}, {"id": 14, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Eski Mısırların Sirius yıldızına ne ad vermişlerdir.", "note": "", "options": ["Kral yıldızı", "Çoban yıldızı", "Seneyi başlatan", "Nil’i taşıran", "Ra"], "answer": 2}, {"id": 15, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Eski Mısır’da ilk takvim, her biri 29 veya 30 gün çeken 12 aydan oluştu ve Ay'ın evrelerinin 29 1/2 günlük süresine bağlı olarak toplam 354 günlük idi. Bundan dolayı, ne kadar süre ile takvime 1 ay ilave edilmekteydi?", "note": "", "options": ["Her üç veya bazen de iki yılda bir, 1 ay", "Her üç veya bazen de iki yılda bir, 2 ay", "Her yıl 3 gün", "Her yıl 5 gün", "Sirius Yıldızı’na bağlı olarak 1 gün"], "answer": 0}, {"id": 16, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Eski Mısır’da aritmetik işlemleri hangi prensip üzerine kuruludur?", "note": "", "options": ["Düzineler", "Desteler,", "Toplama", "İki kat alma", "Çıkarma"], "answer": 3}, {"id": 17, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "open", "question": "Eski Mısırda bir kâtip 17 ile 38’i çarpmak istese nasıl bir işlem yapmalıdır? İşlemi yapınız.", "note": "", "answer": "646", "solutionLines": ["17\t\t38", "1\t\t38", "2\t\t76", "4\t\t152", "8\t\t304", "16\t\t608\t\t16+1=17", "------\t\t-------\t\t38+608=646", "17\t\t646", "(İşlem her iki tarafın iki katı alınır ve çarpımı oluşturan sayılara karşılık gelen sayılar toplanarak sonuç elde edilir.) birkaç deneme yapınız ve sağlama yapınız."]}, {"id": 18, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Mısırlılar, hangi kesir hariç, her zaman ve yalnızca birim kesirleri (1/2, 1/3, 1/4, 1/5 gibi) kullanmışlardı.", "note": "", "options": ["2/4", "2/3", "3/2", "5/2", "7/3"], "answer": 1}, {"id": 19, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Eski Mısır’da Arazi ölçümü yapan memurlar, araziyi paylaştırmak ve dik açıları ölçmek istedikleri zaman hangi kuralı kullanırlardı?", "note": "", "options": ["3, 4, 5 üçgeni ile", "Her yıl sıraya göre paylaşım", "Kura usulü arazi paylaşımı", "Araziyi karelere ayırarak", "Araziyi dairelere bölerek"], "answer": 0}, {"id": 20, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Mezopotamya medeniyetinde pratik sahada en gelişmiş bilim dalı hangisidir?", "note": "Matematik en uygun seçenek olarak işaretlendi; “en gelişmiş” ifadesi nesnel bir ölçüt vermemektedir.", "options": ["Matematik", "Tıp", "Geometri", "Kimya", "Fizik"], "answer": 0}, {"id": 21, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Sümerlerin evren açıklamaları hangi özellikteydi?", "note": "", "options": ["Güneş merkezli", "Yer merkezli", "Metafiziksel", "Fiziksel", "Kuramsal"], "answer": 3}, {"id": 22, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Mezopotamyalılar astronomide hangi sayı sistemini kullanmışlardır?", "note": "", "options": ["Yirmi tabanlı deste sayı sistemi", "On tabanlı konumsal sayı sistemi", "Altmış tabanlı konumsal sayı sistemi", "12 tabanlı düzine sayı sistemi", "On tabanlı advoloren sayı sitemi"], "answer": 2}, {"id": 23, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Mezopotamya’da soyut bilimin gelişmesinde ve yayılmasında son derece etkili olan buluş nedir?", "note": "", "options": ["Açı’nın bulunması", "Yazının bulunması", "Takvimin bulunması", "Zamanın ölçülmesi", "Evreni oluşturan unsurların bulunması"], "answer": 1}, {"id": 24, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Mezopotamya’da günümüze ulaşan ve Sümer rahipler tarafından tutulan en eski kayıtlar ne zamana aittir.", "note": "", "options": ["MÖ 14000 lerde", "MÖ 7000 lerde", "MÖ. 5000 lerde", "MÖ 3000 lerde", "MÖ 1500 lerde"], "answer": 3}, {"id": 25, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Doğayı tasvir edici bir özellik taşıyan Sümer evren modeli ne idi?", "note": "", "options": ["Ana maddesi su idi", "Dört unsurdan oluşmaktaydı.", "Denizlerle çevrili büyük bir kara parçasıydı", "Bir çeşit ters çevrilmiş saz kayık şeklindeydi", "Öküzün boynuzlarında duran tepsi şeklindeydi"], "answer": 3}, {"id": 26, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "“Opposition” ne demektir?", "note": "En yakın şık E’dir. Opposition (karşı konum), bir dış gezegenin Güneş’ten yaklaşık 180° açısal uzaklıkta bulunmasıdır; gece mutlaka başucunda olmasını gerektirmez.", "options": ["Gece ve gündüz eşitliği", "Yaz dönencesi", "Kış dönencesi", "Gündüz yıldızın başucu anı", "Gece yıldızın başucu anı"], "answer": 4}, {"id": 27, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Mezopotamya’da gökyüzünün en parlak yıldızlarından biri olan hangi gezegenin hareketlerine büyük ilgi gösterilmişti?", "note": "", "options": ["Merkür", "Venüs", "Mars", "Jüpiter", "Güneş"], "answer": 3}, {"id": 28, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Enuma Anu Enlil nedir?", "note": "", "options": ["Gezegenler", "Fal tabletleri", "Mühür", "Sümer tanrıları", "Güneş"], "answer": 1}, {"id": 29, "topic": "Mısır ve Mezopotamya'da Bilim", "type": "mcq", "question": "Eski Babil’de takvim yapımına ilişkin (Ay yılı)/(Güneş yılı) = 235 / 19 = [(19 ×12) + 7] / 19 = 12 + (7 / 19) çevrime ne ad verilir?", "note": "", "options": ["Enuma çevrimi", "Babil takvim çevrimi", "Meton çevrimi", "Artık yıl çevrimi", "Güneş takvimi çevrimi"], "answer": 2}, {"id": 30, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Yunan kültürü, Mısır, Fenike ve Mezopotamya’nın yanı sıra hangi kültürlerin ürünüdür?", "note": "", "options": ["Anadolu-İran", "Hint-Avrupa", "Etrüsk ve Bizans", "Germen ve Avrupa", "Minos ve Miken"], "answer": 4}, {"id": 31, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Evrenin yapısı üzerinde düşünerek, her şeyin temelinde suyun bulunduğu sonucuna varan ve Yer'in su üzerinde yüzen yassı bir disk olduğuna inanan Yunanlı bilim adamı ve filozof kimdir?", "note": "", "options": ["Tales", "Sokrates", "Aristotales", "Anaksimandros", "Heredot"], "answer": 0}, {"id": 32, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Evrenin sonsuzdan oluşup, sonsuz tarafından tekrar emilerek yok edilmek üzere, sürekli oluştuğunu belirten Miletli bilim adamı kimdir?", "note": "", "options": ["Tales", "Erastostenes", "Aristotales", "Sokrates", "Anaksimandros"], "answer": 4}, {"id": 33, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Milâttan önce 28 Mayıs 525 tarihinde meydana gelen tam Güneş tutulmasını önceden haber veren ve böylece Lidyalılar ile Medler arasındaki altı yıllık düşmanlığı sona erdirdiği söylenen bilim adamı kimdir?", "note": "Thales kastedilmiştir; tutulma tarihi MÖ 28 Mayıs 585’tir, 525 değil.", "options": ["Tales", "Erastostenes", "Aristotales", "Sokrates", "Anaksimandros"], "answer": 0}, {"id": 34, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Babillerin kullandığı tutulmalar devresine ne ad verilir?", "note": "", "options": ["“Saros”", "“Enuma”", "“Anu”", "“Enlil”", "“Meton”"], "answer": 0}, {"id": 35, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Üyelerinin keşiş gibi (asketik) davranmaları, bazı eylemlerden sakınmaları, belirli gıdalardan uzak durmaları istenen; et yemeyen, alkol kullanmayan ve yün gibi hayvan ürünlerini giymeyen, erkekler gibi kadınların da üye olabildiği ve bütün üyelerin kendilerini diğer insanlardan farklı kılan bir kıyafet giydiği, yalınayak dolaşan ve yokluk içinde basit bir yaşam sürmeyi ilke edinen tarikatın kurucusu kimdir?", "note": "", "options": ["Pithagoras", "Tales", "Aristotales", "Platon", "Sokrates"], "answer": 0}, {"id": 36, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "“Herşey sayılardan ibarettir” ifadesi kime aittir_", "note": "", "options": ["Pithagoras", "Aristotales", "Tales", "Platon", "Sokrates"], "answer": 0}, {"id": 37, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Demokritos’un kozmosun oluşumuna dair savunduğu teori hangisidir?", "note": "", "options": ["Arkhe", "Atom", "Su", "Hava", "Dört unsur"], "answer": 1}, {"id": 38, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Her biri diğerinin çarpanlarına eşit olan sayılara ne denir?", "note": "Dost sayılarda her sayının kendisi hariç pozitif bölenlerinin toplamı diğer sayıya eşittir.", "options": ["İkiz sayılar", "Logaritma", "Dost sayılar", "Ardışık sayılar", "Altın oran"], "answer": 2}, {"id": 39, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Evrendeki dört unsur, İnsan vücudundaki dört hılt (salgı) ile açıklanır. Bu sıvılar dengede ise insan sağlıklıdır. Yunan tıbbının temelini oluşturan bu görüş kim tarafından ortaya atılmıştır?", "note": "", "options": ["İmhotep", "Demokritos", "Sokrates", "Hipokrates", "Pithagoras"], "answer": 3}, {"id": 40, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Atina gençliğini \"yoldan saptırma\"  ile suçlanarak mahkemeye çıkarılan ve ölüme mahkûm edilen, Yunan filozoflarının belki de en ünlüsü, öğrencisi Platon'a göre \"en iyi, en akıllı ve en dürüst insan\" kimdir?", "note": "", "options": ["Tales", "Erathostenos", "Filalaos", "Pithagoras", "Sokrates"], "answer": 4}, {"id": 41, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Evrenin merkezinde “merkezi ateş”  ve “karşı dünya” kavramlarını kullanarak evreni açıklamaya çalışan, antik çağın en önemli alimlerinden biri olan astronom kimdir?", "note": "", "options": ["Platon", "Sokrates", "Thales", "Pithagoras", "Filolaos"], "answer": 4}, {"id": 42, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Büyük İskendere hocalık yapmış, Antik çağın en önemli bilim insanı kimdir?", "note": "", "options": ["Sokrates", "Aristothales", "Thales", "Heraklitos", "Demokritos"], "answer": 1}, {"id": 43, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Sokrates'in çağdaşı olan Sakız Adalı Hippokrates, Atina'da bir okul kurmuş ve bu okul sayesinde Atina Yunan dünyasının en önemli bilim merkezi olmuştur. Bu okul hangi alanda ünlenmiştir.", "note": "", "options": ["müzik", "matematik", "fizik", "astronomi", "tıp"], "answer": 1}, {"id": 44, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Aristothales’in Atina’da kurmuş olduğu okulunun adı nedir?", "note": "", "options": ["Academia", "Atina okulu", "Gymnasium", "Lyceum", "Museum"], "answer": 3}, {"id": 45, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Batı Anadolu'da yer alan Truva'daki (Troy) kuvvetlerin yarımadada yaşayan Yunanlılar ile yaptıkları efsanevî Truva savaşındaki olayların kaydı gibi görünen ilk yazılı destan hangisidir?", "note": "", "options": ["İlyada destanı", "Gılgamış destanı", "Kadeş destanı", "Odisseia destanı", "Atlantis destanı"], "answer": 0}, {"id": 46, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Yunanlılar, matematik bilgilerini Thales kanalıyla hangi eski uygarlıktan almışlardır?", "note": "", "options": ["Mezopotamya", "Sirakuza", "İtalya", "Mısır", "Girit"], "answer": 3}, {"id": 47, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Evrene doğaüstü değil, doğaya dayalı açıklamalar getirmiş, gözlem ve tecrübelere başvurarak bunların temelinde yer alan teorileri ortaya koymaya çalışmış olan Eski Yunan filozofu kimdir?", "note": "", "options": ["Thales", "Pithagoras", "Socrates", "Platon", "Aristothales"], "answer": 0}, {"id": 48, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Kenar uzunluklarıyla ilgili olan 3, 4, 5 kuralını Pithagoras nereden  öğrenmiş olmalıydı?", "note": "Ronan, 3–4–5 kuralını Mısır ile ilişkilendirir; genel bağıntının Babil’de öğrenilmiş olabileceğini ayrıca belirtir.", "options": ["Mezopotamya", "Sirakuza", "İtalya", "Mısır", "Girit"], "answer": 3}, {"id": 49, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Pithagorasçıların bulduğu «armonik ortalama» nedir?", "note": "", "options": ["6, 8, 12 dizisi", "3, 6, 9 dizisi", "6, 8, 10 dizisi", "3, 9, 27 dizisi", "2, 4, 8, dizisi"], "answer": 0}, {"id": 50, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Yer’in gezegenler gibi yörüngesi olan bir gezegen olduğu fikri kime aittir?", "note": "", "options": ["Thales", "Platon", "Socrates", "Pithagoras", "Philolaos"], "answer": 4}, {"id": 51, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Hippokrates Atina'ya ilk gittiği zaman, matematikçiler hangi üç problem ile karşı karşıyaydılar?", "note": "En yakın seçenek. Üç klasik problem küpün iki katına çıkarılması, açının üçe bölünmesi ve dairenin kareleştirilmesidir. Tam doğru şık yoktur.", "options": ["Kübün iki katının alınması, açının üç eşit parçaya bölünmesi, elips çizilmesi.", "Kübün iki katının alınması, Elips çizilmesi, «pi» sayısı", "Kübün iki katının alınması, açının üç eşit parçaya ayrılması, «pi» sayısı", "Kübün iki katının alınması, beşgen çizimi, «pi» sayısı", "Kübün iki katının alınması, dokuzgen çizimi, «pi» sayısı"], "answer": 2}, {"id": 52, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Geleneğe göre Asklepios kimdir?", "note": "", "options": ["Yunan matematiğinin kurucusu", "Yunan tıbbının kurucusu", "Yunan astronomisinin kurucusu", "Yunan felsefesinin kurucusu", "İyon biliminin temssilcisi"], "answer": 1}, {"id": 53, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Sağlığın vücut içindeki kuvvetlerin dengesine bağlı olduğunu öğreten Yunanlı hekim kimdir?", "note": "", "options": ["Pithagoras", "Philolaos", "Kinidos’lu Hippokrates", "Kroton’lu Alkmaion", "Akragas'lı Empedokles"], "answer": 3}, {"id": 54, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Bazı anatomik disseksiyonların (kadavraları keserek inceleme) yapıldığı Yunan tıp ekolü hangisidir?", "note": "", "options": ["İstanköy tıp ekolü", "Kinidos tıp ekolü", "İyonya tıp ekolü", "Sakız adası tıp ekolü", "Girit tıp ekolü"], "answer": 2}, {"id": 55, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Gördüğümüz herşeyin, duyularımızla farkına vardığımız her nesnenin “görünüş”ten başka bir şey olmadığını varsayan teori kime aittir?", "note": "", "options": ["Socrates", "Platon", "Pithagoras", "Thales", "Aristothales"], "answer": 1}, {"id": 56, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Platon’un evren anlayışının temelinde ……………….. ve ……………………..doktrini yer almaktaydı. Boş bırakılan kısımlara aşağıdaki şıklardan hangisi gelmelidir?", "note": "", "options": ["Ay altı ve ayüstü alem", "Dört unsur ve hareket", "İdeal evren ve real dünya", "İyi ahlak ve Simetri", "Mikrokozmos ve makrokosmos"], "answer": 4}, {"id": 57, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Yer’in evrenin merkezinde bulunduğuna ve Güneş, Ay ve gezegenlerin Yer’in etrafında değişik hızlarda dönmekte olduğuna kesin olarak inanan filozof kimdir?", "note": "", "options": ["Philolaos", "Platon", "Pithagoras", "Thales", "Aristothales"], "answer": 1}, {"id": 58, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Ödoksos'un küre ve koni gibi katı cisimlerin hacmini hesaplamak için geliştirdiği, sonsuz küçük kesitler kullanmaya dayanan yöntem hangisidir?", "note": "", "options": ["Quadrature", "Pithagoras bağıntısı", "Eğikler", "Tüketme metodu", "İntegral"], "answer": 3}, {"id": 59, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Astronomide eş merkezli küreleri doktrini kime aittir?", "note": "", "options": ["Philolaos", "Platon", "Pithagoras", "Thales", "Ödoksos"], "answer": 4}, {"id": 60, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "İskenderiye’ deki Müzede büyük matematik okulunu kuran Öklides'in şöhreti daha çok hangi eserinden kaynaklanmaktadır?", "note": "", "options": ["Analitikler", "Stoikheia (Elementler)", "Koni kesitleri", "Arithmethika", "Géométrie"], "answer": 1}, {"id": 61, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "İskenderiye Mekanik Okulunun kurucusu kimdir?", "note": "Archimedes, soru bağlamındaki en olası sınav seçimi olarak işaretlendi; gerçek kurucu Ctesibius (Ktesibios) olup şıklarda yoktur.", "options": ["Arkhimedes (Arşimet)", "Philion", "Heron", "Öklides (Euclid)", "Kral Hieron"], "answer": 0}, {"id": 62, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Karşı ağırlıkla çalışan vinçler ya da mancınıklar kimin icadıdır?", "note": "Archimedes, mekanik düzenekler ve kaldırma makineleriyle ilgili en olası seçimdir. Karşı ağırlıklı mancınığın icadı ona kesin olarak atfedilemez.", "options": ["Arkhimedes (Arşimet)", "Byzantiumlu Philion", "İskenderiyeli Heron", "Marcus Vitriviyus", "Ktesibius"], "answer": 0}, {"id": 63, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "“Pnömatik” ne demektir?", "note": "", "options": ["Hava ile çalışan mekanizmalar", "Su ile çalışan mekanizmalar", "Buhar ile çalışan mekanizmalar", "Vakum ile çalışan Mekanizmalar", "Yerçekimi ile çalışan mekanizmalar"], "answer": 0}, {"id": 64, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Coğrafya konusundaki en tanınmış eseri yazan ve Yer’in çevre uzunluğunu 46.600 kilometre olarak gerçeğe en yakın hesaplayan İskenderiyeli coğrafyacı ve matematikçisi kimdir?", "note": "Eratosthenes kastediliyor; 46.600 km’nin doğruluğu, kullanılan antik uzunluk biriminin yorumuna bağlıdır.", "options": ["Ktesibius", "Zenon", "Pilion", "Arkhimedes", "Eratosthenes"], "answer": 4}, {"id": 65, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Matematiksel Astronominin temelini oluşturan Almajesti kimin eseridir?", "note": "", "options": ["Platon", "Eratosthenes", "Aristoteles", "Batlamyus", "Heraklitos"], "answer": 3}, {"id": 66, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Merkezi ateş ve karşı dünya “antikthon” evren modeli kime aittir?", "note": "", "options": ["Heraklitos", "Anaksogaras", "Anaksimandros", "Filolaos", "Eratosthenes"], "answer": 3}, {"id": 67, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "(Elementler) adlı, Yunan geometrisinin sistematik bir sentezi olan eser kime aittir?", "note": "", "options": ["Pithagoras", "Thales", "Euclides", "Platon", "Aristothales"], "answer": 2}, {"id": 68, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Bir koniden elips, parabol ve hiperbol elde edilecek şekilde dilimler alındığında ortaya çıkan eğrileri inceleuen Koni Kesitleri adlı eser kimindir?", "note": "", "options": ["Pithagoras", "Thales", "Euclid", "Apollonius", "Aristothales"], "answer": 3}, {"id": 69, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Mechanike Syntaxis adlı eseri yazan İskenderiye’de yetişen ünlü mekanikçi kimdir?", "note": "", "options": ["Bizantiyumlu Pilio", "İskenderiyeli Heron", "Platon", "Aristothales", "Arkhimedes"], "answer": 0}, {"id": 70, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Re Architectura adlı eseri yazan, kendi adıyla anılan bir değirmen modeli bulunan Romalı mühendis kimdir?", "note": "", "options": ["Marcus Antonius", "Ktesibios", "Marcus Vitruvius Pollio", "Euclides", "Arkhimedes"], "answer": 2}, {"id": 71, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Bilinen ilk dünya haritasını içeren Geographike Syntaxis eseri kim hazırlamıştır?", "note": "Geographike Syntaxis’in yazarı Ptolemy’dir; ondan önce de dünya haritaları yapılmıştır.", "options": ["Eratostenes", "Filion", "Aristothales", "Apollonius", "Batlamyus"], "answer": 4}, {"id": 72, "topic": "Antik Yunan ve Helenistik Dönem", "type": "mcq", "question": "Yunan Astronomisin geniş bir özetini veren ve o güne kadar gezegenlerin hareketi konusunda yapılmış olan orijinal çalışmaların bir sonucunu veren ……..adlı eser, aynı zamanda yıldızların yerlerini veren bir katalogdur. ….. bırakılan yere aşağıdakilerden hangi eser yazılmalıdır?", "note": "", "options": ["Tetrabiblos", "Coğrafya", "Stoikheia", "Al-Majisti", "Elamentler"], "answer": 3}, {"id": 73, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "İslam uygarlığı en çok hangi uygarlıklardan etkilenmiştir?", "note": "", "options": ["Helenistik, Roma ve Bizans", "Girit, Miken ve Mısır", "Germen, Astekler, Etrüsk", "Hitit, Romen ve Trak", "Baltık, Germen, Slav"], "answer": 0}, {"id": 74, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "“Koine” nedir?", "note": "", "options": ["Bir cins para birimi", "Yunan Generali", "Yunan ortak kültür dili", "Attalos hükümdarlarına verilen isim", "Bergama kütüphanesi"], "answer": 2}, {"id": 75, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "Hilafet merkezinin Bağdat’a taşınması İslam uygarlığında ne gibi değişikliklere sebep olmuştur?", "note": "", "options": ["İslam devleti daha da zenginleşmiştir.", "Yeni bir kültür merkezi oluşturulmuştur.", "Bizans tehdidinden uzaklaşmışlardır.", "Türk devletlerine yakın olmaları onlara güven vermiştir.", "Halifeler daha çok serbest zaman bulmuşlardır ve bilimle ilgilenmişlerdir."], "answer": 1}, {"id": 76, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "Abbasi döneminin ilk çevirmenlerinden biri olup Kelîle ve Dimne’yi Hindçe’den Pehlevice’ye çeviren ve İslam kültürüne yeni bir perspektif kazandıran İran Asıllı yazar kimdir?", "note": "İbnü’l-Mukaffa kastediliyor; eseri Pehlevice’den Arapça’ya çevirmiştir.", "options": ["İbnü’l-Mukaffa", "Halid bin Yezid", "Ömer b. Hayam", "Nevbaht", "Bahtişyu"], "answer": 0}, {"id": 77, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "İslam astronomisi için en önemli kaynak olan Hint Astronomi cetvelleri Sindhanta’yı kim çevirmiştir?", "note": "", "options": ["Hind matematikçisi Brahmagupta", "Birunî", "Kosta bin Luka", "el-Harezmi", "İbrahim el Fezârî ve oğlu Muhammed"], "answer": 4}, {"id": 78, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "İslam medeniyetinde ilk eğitim kurumu olarak kabul edilen «Suffa» nerede kurulmuştur?", "note": "", "options": ["Mekke Eyvanı", "Medine Mescidi", "Medine Pazarı", "Medine Eyvanı", "Kudüs mescidi"], "answer": 1}, {"id": 79, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "Yeni fethedilen kadim şehirlerde Islami uygulamalar nasıl gerçekleşmiştir?", "note": "", "options": ["Yeni yapılar kurulmuştur", "Eski dini yapılar camiye çevrilmiştir.", "Şehir dışında kurulan ordugahlarda yapılan mescidler", "Şehir içindeki ordugahlardaki yapılaşmalar", "İslami olmayan yapılar yıkılarak yerine Islami ibadetgahlar inşa edilmiştir."], "answer": 2}, {"id": 80, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "İslam başkentinin Şam şehrinden Bağdat’a taşınması ile yeni oluşturulan kurum hangisidir?", "note": "", "options": ["Naiblik", "Vezirlik", "Paşalık", "Sultanlık", "Halifelik"], "answer": 1}, {"id": 81, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "Mecalis ne demektir?", "note": "", "options": ["Davet şöleni", "Halifelik sarayında divan toplatısı", "Saray Kütüphanesi", "Araştırma ve tercüme odası", "Camilerde halka açık verilen dersler"], "answer": 4}, {"id": 82, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "Halka nedir?", "note": "", "options": ["İhtisas dersleri", "Savaş taktikleri", "Vezirlerinin toplantısı", "Çarşı ve Pazar yeri", "Lonca teşkilatı"], "answer": 0}, {"id": 83, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "İlk medrese kim tarafından kurulmuştur?", "note": "Karahanlı Buğra Han, seçenekler içinde erken medrese geleneğiyle ilişkili en olası seçimdir. İlk medresenin kurucusu kesin olarak belirlenememektedir.", "options": ["Nizamül-Mülk", "Karahanlı Buğra han", "Sultan Melikşah", "Nasireddin et-Tusî", "Ömer Hayyam"], "answer": 1}, {"id": 84, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "İslam medeniyetinde ilk rasathane nerede kuurlmuştur?", "note": "", "options": ["Bağdat", "Şam", "İstanbul", "Semerkand", "Tebriz"], "answer": 0}, {"id": 85, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "Mustansiriye İslam medeniyetinde kurulmuş ilk ………………. Kurumudur?", "note": "Mustansiriyya bir medresedir; İslam dünyasının ilk medresesi değildir.", "options": ["Rasathane", "Medrese", "Hastahane", "Kütüphane", "Dershane"], "answer": 1}, {"id": 86, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "“Beytü’l-Hikme (Hikmet Evi)” nedir?", "note": "Beytülhikme araştırma ve ilim merkezi niteliği kazanmıştır; saray kütüphanesi (A) olarak da tanımlanır.", "options": ["Saray Kütüphanesi", "İslam müzesi", "İslam medeniyetinde devlet idare merkezi", "Bir çeşit eğitim ve araştırma merkezi", "Dergah"], "answer": 3}, {"id": 87, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "İslam’da sistematik ilk gözlem kimin öncülüğünde gerçekleştirildi.", "note": "", "options": ["Halife el-Me‘mûn’un", "Harun Reşid", "el-Harezmi", "Nasireddin el-Tusi", "İbn Yunus"], "answer": 0}, {"id": 88, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "Nasirüddîn el-Tûsî’nin teklifi ile, Hülâgû Han (ölümü 1265) tarafından kurulan en etkili İslam gözlem evi nerede kuruldu?", "note": "", "options": ["Semerkand’da", "Herat’ta", "Maraga’da", "Bağdat’ta", "Tebriz’de"], "answer": 2}, {"id": 89, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "Kendisi önemli bir matematikçi ve astronom olan şehzade Uluğ Bey, 1420’de nerede bir gözlem evi kurmuştur?", "note": "", "options": ["Bağdat’ta", "Şam’da", "Semerkand’da", "Harzem’de", "Horasan’da"], "answer": 2}, {"id": 90, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "İslam Küresel Astronomisi en karmaşık problemlerden olan ……… işlemlerini gerçekleştirir.", "note": "", "options": ["namaz vakitlerinin tespiti", "duvar saatlerinin yerleştirilmesi", "Yıldız falı", "kıble yönünün belirlenmesi", "yıldız yüksekliğinin belirlenmesi"], "answer": 3}, {"id": 91, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "Ptolemeos Sistemi’nin düzeltilmesi ile ilgili en genel önerileri …………….adlı Müslüman bilim adamı yapmıştır.", "note": "", "options": ["Nasireddîn el-Tûsî", "el-Nayrizi", "el-Batruci", "İbnü’l-Heysem", "el-Harezmi"], "answer": 0}, {"id": 92, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "El-Tûsî astronomi ile ilgili eserini ne zaman nerede tamamladı?", "note": "", "options": ["1440’ta Herat’taki rasathanede", "1261’de Meraga Rasathanesinde", "1425’te Semerkand Rasathanesinde", "1170’de Bağdat Mustansırıye medresesinde", "1580 İstanbul’da"], "answer": 1}, {"id": 93, "topic": "İslam Dünyasında Bilim", "type": "mcq", "question": "Temel prensibi, bir küre üzerindeki noktaları bir düzleme izdüşüren, stereometrik izdüşüm kuralına dayanarak Ortaçağda geliştirilen astronomi ölçüm aleti aşağıdakilerden hangisidir?", "note": "", "options": ["Gök küresi", "Yer küresi", "Usturlap", "Kıblenüma", "Teleskop"], "answer": 2}];
+
+    const STORAGE_KEY = "bilim_tarihi_2026_state_v1";
+    const LETTERS = ["A", "B", "C", "D", "E"];
+
+    let storageAvailable = true;
+    let state = {
+      // id -> { correct: bool }
+      answered: {},
+      // array of question ids in wrong pool
+      wrongPool: [],
+      settings: {
+        shuffleQ: false,
+        shuffleO: false,
+        autoRemoveWrong: true,
+        theme: null
+      }
+    };
+
+    // Active quiz session
+    let session = {
+      modeName: "",
+      isWrongMode: false,
+      items: [], // [{ q, optionOrder: [0..4] }]
+      index: 0,
+      // index -> { selected: number|string, correct: bool }
+      results: {}
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.answered = parsed.answered || {};
+          state.wrongPool = Array.isArray(parsed.wrongPool) ? parsed.wrongPool : [];
+          state.settings = Object.assign(state.settings, parsed.settings || {});
+        }
+      } catch (e) {
+        storageAvailable = false;
+        document.getElementById("storageWarn").classList.remove("hidden");
+      }
+    }
+
+    function saveState() {
+      if (!storageAvailable) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        storageAvailable = false;
+        document.getElementById("storageWarn").classList.remove("hidden");
+      }
+    }
+
+    function applyTheme() {
+      let theme = state.settings.theme;
+      if (!theme) {
+        theme = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+      }
+      document.documentElement.setAttribute("data-theme", theme);
+      document.getElementById("btnTheme").textContent = theme === "dark" ? "☀️" : "🌙";
+    }
+
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute("data-theme") || "light";
+      state.settings.theme = cur === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    }
+
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function addToWrongPool(id) {
+      if (!state.wrongPool.includes(id)) {
+        state.wrongPool.push(id);
+      }
+    }
+
+    function removeFromWrongPool(id) {
+      state.wrongPool = state.wrongPool.filter(x => x !== id);
+    }
+
+    function updateTopBar() {
+      document.getElementById("topWrongCount").textContent = state.wrongPool.length;
+    }
+
+    function showView(name) {
+      document.getElementById("viewHome").classList.toggle("hidden", name !== "home");
+      document.getElementById("viewQuiz").classList.toggle("hidden", name !== "quiz");
+      document.getElementById("viewSummary").classList.toggle("hidden", name !== "summary");
+      document.getElementById("btnMap").classList.toggle("hidden", name !== "quiz");
+      if (name === "home") {
+        renderHome();
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function renderHome() {
+      updateTopBar();
+      const total = QUESTIONS.length;
+      const answeredIds = Object.keys(state.answered);
+      const solvedCount = answeredIds.length;
+      const correctCount = answeredIds.filter(id => state.answered[id].correct).length;
+      const acc = solvedCount ? Math.round((correctCount / solvedCount) * 100) : 0;
+      const unsolvedCount = total - solvedCount;
+      const wrongCount = state.wrongPool.length;
+
+      document.getElementById("statSolved").textContent = `${solvedCount}/${total}`;
+      document.getElementById("statAccuracy").textContent = `%${acc}`;
+      document.getElementById("statWrongPool").textContent = wrongCount;
+
+      document.getElementById("badgeAll").textContent = total;
+      document.getElementById("badgeWrong").textContent = wrongCount;
+      document.getElementById("badgeUnsolved").textContent = unsolvedCount;
+
+      document.getElementById("startWrong").disabled = wrongCount === 0;
+      document.getElementById("startUnsolved").disabled = unsolvedCount === 0;
+
+      document.getElementById("optShuffleQ").checked = !!state.settings.shuffleQ;
+      document.getElementById("optShuffleO").checked = !!state.settings.shuffleO;
+      document.getElementById("optAutoRemove").checked = state.settings.autoRemoveWrong !== false;
+
+      // Topics
+      const topics = [];
+      const topicMap = {};
+      for (const q of QUESTIONS) {
+        if (!topicMap[q.topic]) {
+          topicMap[q.topic] = [];
+          topics.push(q.topic);
+        }
+        topicMap[q.topic].push(q);
+      }
+
+      const listEl = document.getElementById("topicList");
+      listEl.innerHTML = "";
+      for (const t of topics) {
+        const qs = topicMap[t];
+        const tSolved = qs.filter(q => state.answered[q.id]).length;
+        const tCorrect = qs.filter(q => state.answered[q.id] && state.answered[q.id].correct).length;
+        const tWrongPool = qs.filter(q => state.wrongPool.includes(q.id)).length;
+        const pct = Math.round((tCorrect / qs.length) * 100);
+
+        const btn = document.createElement("button");
+        btn.className = "topic-item";
+        btn.innerHTML = `
+          <div class="topic-info">
+            <div class="topic-name">${t}</div>
+            <div class="topic-meta">${qs.length} soru • ${tSolved} çözüldü • ${tCorrect} doğru${tWrongPool ? ` • <span style="color:var(--danger);font-weight:600">${tWrongPool} yanlış havuzunda</span>` : ""}</div>
+            <div class="mini-bar"><div class="mini-bar-fill" style="width:${pct}%"></div></div>
+          </div>
+          <span class="badge">${qs.length}</span>
+        `;
+        btn.addEventListener("click", () => startQuiz(qs, t, false));
+        listEl.appendChild(btn);
+      }
+    }
+
+    function startQuiz(questionList, modeName, isWrongMode, forceShuffle = false) {
+      if (!questionList.length) return;
+      let list = questionList.slice();
+      if (forceShuffle || state.settings.shuffleQ) {
+        list = shuffle(list);
+      }
+      session = {
+        modeName,
+        isWrongMode,
+        items: list.map(q => ({
+          q,
+          optionOrder: q.type === "mcq"
+            ? (state.settings.shuffleO ? shuffle([0, 1, 2, 3, 4]) : [0, 1, 2, 3, 4])
+            : []
+        })),
+        index: 0,
+        results: {}
+      };
+      showView("quiz");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = session.items[session.index];
+      const q = item.q;
+      const res = session.results[session.index];
+      const total = session.items.length;
+
+      document.getElementById("quizModeBadge").textContent = session.modeName;
+      document.getElementById("quizTopicBadge").textContent = q.topic;
+      const inPool = state.wrongPool.includes(q.id);
+      document.getElementById("quizInPoolBadge").classList.toggle("hidden", !inPool);
+
+      const btnPool = document.getElementById("btnTogglePool");
+      btnPool.textContent = inPool ? "✕ Havuzdan Çıkar" : "+ Yanlış Havuzuna Ekle";
+
+      document.getElementById("qCounter").textContent = `Soru ${session.index + 1} / ${total} (Asıl No: #${q.id})`;
+      document.getElementById("progressFill").style.width = `${((session.index + 1) / total) * 100}%`;
+      document.getElementById("qText").textContent = q.question;
+
+      const choicesEl = document.getElementById("choicesContainer");
+      const openEl = document.getElementById("openContainer");
+      const feedbackEl = document.getElementById("feedbackBox");
+      const noteBox = document.getElementById("noteBox");
+
+      feedbackEl.classList.add("hidden");
+      noteBox.classList.add("hidden");
+
+      if (q.type === "mcq") {
+        choicesEl.classList.remove("hidden");
+        openEl.classList.add("hidden");
+        choicesEl.innerHTML = "";
+
+        item.optionOrder.forEach((origIdx, displayIdx) => {
+          const btn = document.createElement("button");
+          btn.className = "choice-btn";
+          btn.innerHTML = `
+            <span class="choice-letter">${LETTERS[displayIdx]}</span>
+            <span>${q.options[origIdx]}</span>
+          `;
+          if (res) {
+            btn.disabled = true;
+            if (origIdx === q.answer) {
+              btn.classList.add("correct");
+            } else if (origIdx === res.selected) {
+              btn.classList.add("wrong");
+            }
+          } else {
+            btn.addEventListener("click", () => handleMcqAnswer(origIdx));
+          }
+          choicesEl.appendChild(btn);
+        });
+      } else {
+        choicesEl.classList.add("hidden");
+        openEl.classList.remove("hidden");
+        const input = document.getElementById("openInput");
+        const solPre = document.getElementById("openSolution");
+        solPre.textContent = q.solutionLines.join("\n");
+        if (res) {
+          input.value = res.selected;
+          input.disabled = true;
+          document.getElementById("btnCheckOpen").disabled = true;
+          solPre.classList.remove("hidden");
+        } else {
+          input.value = "";
+          input.disabled = false;
+          document.getElementById("btnCheckOpen").disabled = false;
+          solPre.classList.add("hidden");
+        }
+      }
+
+      if (res) {
+        showFeedback(q, res);
+      }
+
+      document.getElementById("btnPrev").disabled = session.index === 0;
+      document.getElementById("btnNext").textContent = session.index === total - 1 ? "Testi Bitir ✓" : "Sonraki →";
+      updateTopBar();
+    }
+
+    function showFeedback(q, res) {
+      const feedbackEl = document.getElementById("feedbackBox");
+      const titleEl = document.getElementById("feedbackTitle");
+      const subEl = document.getElementById("feedbackSub");
+      const detailEl = document.getElementById("feedbackDetail");
+      const noteBox = document.getElementById("noteBox");
+
+      feedbackEl.classList.remove("hidden", "ok", "bad");
+      if (res.correct) {
+        feedbackEl.classList.add("ok");
+        titleEl.textContent = "Doğru Cevap ✓";
+        subEl.textContent = res.removedFromPool ? "Yanlış havuzundan çıkarıldı" : "";
+        detailEl.textContent = "";
+      } else {
+        feedbackEl.classList.add("bad");
+        titleEl.textContent = "Yanlış Cevap ✕";
+        subEl.textContent = "Yanlış havuzuna eklendi";
+        if (q.type === "mcq") {
+          const item = session.items[session.index];
+          const dispIdx = item.optionOrder.indexOf(q.answer);
+          detailEl.textContent = `Doğru şık: ${LETTERS[dispIdx]}) ${q.options[q.answer]}`;
+        } else {
+          detailEl.textContent = `Doğru sonuç: ${q.answer}`;
+        }
+      }
+
+      if (q.note) {
+        document.getElementById("noteText").textContent = q.note;
+        noteBox.classList.remove("hidden");
+      } else {
+        noteBox.classList.add("hidden");
+      }
+    }
+
+    function recordAnswer(q, selectedVal, isCorrect) {
+      let removedFromPool = false;
+      state.answered[q.id] = { correct: isCorrect };
+      if (!isCorrect) {
+        addToWrongPool(q.id);
+      } else if (state.settings.autoRemoveWrong !== false && state.wrongPool.includes(q.id)) {
+        removeFromWrongPool(q.id);
+        removedFromPool = true;
+      }
+      session.results[session.index] = {
+        selected: selectedVal,
+        correct: isCorrect,
+        removedFromPool
+      };
+      saveState();
+      renderQuestion();
+    }
+
+    function handleMcqAnswer(origIdx) {
+      const q = session.items[session.index].q;
+      recordAnswer(q, origIdx, origIdx === q.answer);
+    }
+
+    function handleOpenAnswer() {
+      const q = session.items[session.index].q;
+      const val = document.getElementById("openInput").value.trim();
+      if (!val) return;
+      const isCorrect = val.replace(/\s+/g, "") === String(q.answer);
+      recordAnswer(q, val, isCorrect);
+    }
+
+    function showSummary() {
+      const total = session.items.length;
+      let correct = 0, wrong = 0, blank = 0;
+      for (let i = 0; i < total; i++) {
+        const r = session.results[i];
+        if (!r) blank++;
+        else if (r.correct) correct++;
+        else wrong++;
+      }
+      const pct = total ? Math.round((correct / total) * 100) : 0;
+      document.getElementById("sumPct").textContent = `%${pct}`;
+      document.getElementById("sumSub").textContent = `${session.modeName} • ${total} soru`;
+      document.getElementById("sumCorrect").textContent = correct;
+      document.getElementById("sumWrong").textContent = wrong;
+      document.getElementById("sumBlank").textContent = blank;
+      document.getElementById("sumWrongPoolBadge").textContent = state.wrongPool.length;
+      document.getElementById("btnSumWrong").disabled = state.wrongPool.length === 0;
+      showView("summary");
+    }
+
+    function openMapModal() {
+      const grid = document.getElementById("mapGrid");
+      grid.innerHTML = "";
+      session.items.forEach((item, idx) => {
+        const cell = document.createElement("button");
+        cell.className = "qcell";
+        cell.textContent = idx + 1;
+        if (idx === session.index) cell.classList.add("current");
+        const r = session.results[idx];
+        if (r) cell.classList.add(r.correct ? "ans-ok" : "ans-bad");
+        if (state.wrongPool.includes(item.q.id)) cell.classList.add("in-pool");
+        cell.addEventListener("click", () => {
+          session.index = idx;
+          closeMapModal();
+          renderQuestion();
+        });
+        grid.appendChild(cell);
+      });
+      document.getElementById("mapModal").classList.remove("hidden");
+    }
+
+    function closeMapModal() {
+      document.getElementById("mapModal").classList.add("hidden");
+    }
+
+    // Event bindings
+    document.getElementById("btnHome").addEventListener("click", () => showView("home"));
+    document.getElementById("btnTheme").addEventListener("click", toggleTheme);
+
+    document.getElementById("btnTopWrong").addEventListener("click", () => {
+      if (state.wrongPool.length === 0) {
+        alert("Yanlış soru havuzun şu an boş. Harika!");
+        return;
+      }
+      const qs = QUESTIONS.filter(q => state.wrongPool.includes(q.id));
+      startQuiz(qs, "Yanlış Soru Havuzu", true);
+    });
+
+    document.getElementById("startAll").addEventListener("click", () => {
+      startQuiz(QUESTIONS, "Tüm Sorular", false);
+    });
+
+    document.getElementById("startWrong").addEventListener("click", () => {
+      const qs = QUESTIONS.filter(q => state.wrongPool.includes(q.id));
+      startQuiz(qs, "Yanlış Soru Havuzu", true);
+    });
+
+    document.getElementById("startUnsolved").addEventListener("click", () => {
+      const qs = QUESTIONS.filter(q => !state.answered[q.id]);
+      startQuiz(qs, "Çözülmemiş Sorular", false);
+    });
+
+    document.getElementById("startQuick20").addEventListener("click", () => {
+      const qs = shuffle(QUESTIONS).slice(0, 20);
+      startQuiz(qs, "Hızlı 20 Soru", false, false);
+    });
+
+    document.getElementById("optShuffleQ").addEventListener("change", (e) => {
+      state.settings.shuffleQ = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById("optShuffleO").addEventListener("change", (e) => {
+      state.settings.shuffleO = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById("optAutoRemove").addEventListener("change", (e) => {
+      state.settings.autoRemoveWrong = e.target.checked;
+      saveState();
+    });
+
+    document.getElementById("btnResetProgress").addEventListener("click", () => {
+      if (confirm("Çözülen soru geçmişi sıfırlansın mı? (Yanlış havuzu korunur)")) {
+        state.answered = {};
+        saveState();
+        renderHome();
+      }
+    });
+
+    document.getElementById("btnClearWrong").addEventListener("click", () => {
+      if (state.wrongPool.length === 0) return;
+      if (confirm("Yanlış soru havuzundaki tüm sorular temizlensin mi?")) {
+        state.wrongPool = [];
+        saveState();
+        renderHome();
+      }
+    });
+
+    document.getElementById("btnTogglePool").addEventListener("click", () => {
+      const q = session.items[session.index].q;
+      if (state.wrongPool.includes(q.id)) {
+        removeFromWrongPool(q.id);
+      } else {
+        addToWrongPool(q.id);
+      }
+      saveState();
+      renderQuestion();
+    });
+
+    document.getElementById("btnCheckOpen").addEventListener("click", handleOpenAnswer);
+    document.getElementById("btnRevealOpen").addEventListener("click", () => {
+      document.getElementById("openSolution").classList.toggle("hidden");
+    });
+
+    document.getElementById("btnPrev").addEventListener("click", () => {
+      if (session.index > 0) {
+        session.index--;
+        renderQuestion();
+      }
+    });
+
+    document.getElementById("btnNext").addEventListener("click", () => {
+      if (session.index < session.items.length - 1) {
+        session.index++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    document.getElementById("btnFinishEarly").addEventListener("click", showSummary);
+
+    document.getElementById("btnSumHome").addEventListener("click", () => showView("home"));
+    document.getElementById("btnSumWrong").addEventListener("click", () => {
+      const qs = QUESTIONS.filter(q => state.wrongPool.includes(q.id));
+      startQuiz(qs, "Yanlış Soru Havuzu", true);
+    });
+
+    document.getElementById("btnMap").addEventListener("click", openMapModal);
+    document.getElementById("btnCloseMap").addEventListener("click", closeMapModal);
+    document.getElementById("mapModal").addEventListener("click", (e) => {
+      if (e.target.id === "mapModal") closeMapModal();
+    });
+
+    // Desktop keyboard shortcuts
+    document.addEventListener("keydown", (e) => {
+      if (document.getElementById("viewQuiz").classList.contains("hidden")) return;
+      if (document.activeElement && document.activeElement.tagName === "INPUT") {
+        if (e.key === "Enter") handleOpenAnswer();
+        return;
+      }
+      if (!document.getElementById("mapModal").classList.contains("hidden")) {
+        if (e.key === "Escape") closeMapModal();
+        return;
+      }
+      const key = e.key.toUpperCase();
+      const idxMap = { "A": 0, "B": 1, "C": 2, "D": 3, "E": 4, "1": 0, "2": 1, "3": 2, "4": 3, "5": 4 };
+      if (key in idxMap && !session.results[session.index]) {
+        const item = session.items[session.index];
+        if (item.q.type === "mcq") {
+          handleMcqAnswer(item.optionOrder[idxMap[key]]);
+        }
+      } else if (e.key === "ArrowRight" || e.key === "Enter") {
+        document.getElementById("btnNext").click();
+      } else if (e.key === "ArrowLeft") {
+        document.getElementById("btnPrev").click();
+      }
+    });
+
+    // Init
+    loadState();
+    applyTheme();
+    renderHome();
+  </script>
+</body>
+</html>
